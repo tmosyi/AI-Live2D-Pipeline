@@ -1,0 +1,94 @@
+{
+ "_comment": "API-format workflow extracted from the script the author actually used to run ComfyUI-See-through on a cloud GPU pod (verified successful). Only the input file name and the output filename prefix were generalised; node settings (seed 42, resolution 1280, steps 30, quant none, tblr_split true, use_lama true) are unchanged from the actual run. The UI (non-API) format is not included.",
+ "workflow": {
+  "27": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "input.png"
+   }
+  },
+  "28": {
+   "class_type": "SeeThrough_LoadLayerDiffModel",
+   "inputs": {
+    "model": "layerdifforg/seethroughv0.0.2_layerdiff3d",
+    "vae_ckpt": "",
+    "unet_ckpt": "",
+    "quant_mode": "none",
+    "cache_tag_embeds": true,
+    "group_offload": false,
+    "auto_download": true
+   }
+  },
+  "29": {
+   "class_type": "SeeThrough_LoadDepthModel",
+   "inputs": {
+    "model": "layerdifforg/seethroughv0.0.1_marigold",
+    "quant_mode": "none",
+    "cache_tag_embeds": true,
+    "group_offload": false,
+    "auto_download": true
+   }
+  },
+  "24": {
+   "class_type": "SeeThrough_GenerateLayers",
+   "inputs": {
+    "image": [
+     "27",
+     0
+    ],
+    "layerdiff_model": [
+     "28",
+     0
+    ],
+    "seed": 42,
+    "resolution": 1280,
+    "num_inference_steps": 30
+   }
+  },
+  "23": {
+   "class_type": "SeeThrough_GenerateDepth",
+   "inputs": {
+    "layers": [
+     "24",
+     0
+    ],
+    "depth_model": [
+     "29",
+     0
+    ],
+    "seed": 42,
+    "resolution_depth": -1
+   }
+  },
+  "20": {
+   "class_type": "SeeThrough_PostProcess",
+   "inputs": {
+    "layers_depth": [
+     "23",
+     0
+    ],
+    "tblr_split": true,
+    "use_lama": true
+   }
+  },
+  "21": {
+   "class_type": "SeeThrough_SavePSD",
+   "inputs": {
+    "parts": [
+     "20",
+     0
+    ],
+    "filename_prefix": "seethrough_output"
+   }
+  },
+  "22": {
+   "class_type": "PreviewImage",
+   "inputs": {
+    "images": [
+     "20",
+     1
+    ]
+   }
+  }
+ }
+}

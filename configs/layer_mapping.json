@@ -1,0 +1,188 @@
+{
+ "_comment": "対応表は作者の実データ（See-through 出力の layers.json、追加パーツ定義、完成PSDの実レイヤー名）から作成した。See-through の出力名はそのまま PSD レイヤー名として使う。並び順の規則は scripts/build_psd.py と手順書 §5 を参照。",
+ "canvas": [
+  1280,
+  1280
+ ],
+ "base_layers": [
+  {
+   "seethrough_name": "back hair",
+   "psd_name": "back hair",
+   "depth_median": 0.9375
+  },
+  {
+   "seethrough_name": "legwear",
+   "psd_name": "legwear",
+   "depth_median": 0.8046875
+  },
+  {
+   "seethrough_name": "handwear-l",
+   "psd_name": "handwear-l",
+   "depth_median": 0.77734375
+  },
+  {
+   "seethrough_name": "footwear",
+   "psd_name": "footwear",
+   "depth_median": 0.7734375
+  },
+  {
+   "seethrough_name": "handwear-r",
+   "psd_name": "handwear-r",
+   "depth_median": 0.76953125
+  },
+  {
+   "seethrough_name": "neck",
+   "psd_name": "neck",
+   "depth_median": 0.62109375
+  },
+  {
+   "seethrough_name": "topwear",
+   "psd_name": "topwear",
+   "depth_median": 0.62109375
+  },
+  {
+   "seethrough_name": "bottomwear",
+   "psd_name": "bottomwear",
+   "depth_median": 0.61328125
+  },
+  {
+   "seethrough_name": "face",
+   "psd_name": "face",
+   "depth_median": 0.46875
+  },
+  {
+   "seethrough_name": "mouth",
+   "psd_name": "mouth",
+   "depth_median": 0.462890625
+  },
+  {
+   "seethrough_name": "nose",
+   "psd_name": "nose",
+   "depth_median": 0.421875
+  },
+  {
+   "seethrough_name": "eyewhite-r",
+   "psd_name": "eyewhite-r",
+   "depth_median": 0.3203125
+  },
+  {
+   "seethrough_name": "eyewhite-l",
+   "psd_name": "eyewhite-l",
+   "depth_median": 0.3203125
+  },
+  {
+   "seethrough_name": "eyebrow-l",
+   "psd_name": "eyebrow-l",
+   "depth_median": 0.296875
+  },
+  {
+   "seethrough_name": "irides-r",
+   "psd_name": "irides-r",
+   "depth_median": 0.29296875
+  },
+  {
+   "seethrough_name": "eyebrow-r",
+   "psd_name": "eyebrow-r",
+   "depth_median": 0.2578125
+  },
+  {
+   "seethrough_name": "irides-l",
+   "psd_name": "irides-l",
+   "depth_median": 0.25390625
+  },
+  {
+   "seethrough_name": "eyelash-r",
+   "psd_name": "eyelash-r",
+   "depth_median": 0.2265625
+  },
+  {
+   "seethrough_name": "ears-r",
+   "psd_name": "ears-r",
+   "depth_median": 0.22265625
+  },
+  {
+   "seethrough_name": "ears-l",
+   "psd_name": "ears-l",
+   "depth_median": 0.2109375
+  },
+  {
+   "seethrough_name": "eyelash-l",
+   "psd_name": "eyelash-l",
+   "depth_median": 0.17578125
+  },
+  {
+   "seethrough_name": "front hair",
+   "psd_name": "front hair",
+   "depth_median": 0.095703125
+  },
+  {
+   "seethrough_name": "headwear",
+   "psd_name": "headwear",
+   "depth_median": 0.064453125
+  }
+ ],
+ "extra_layers": [
+  {
+   "name": "eyelash-l_closed",
+   "anchor": "eyelash-l",
+   "visible_in_psd": false,
+   "placement": "アンカーと同じ bbox に配置するのが実績（eyelash_*_closed は対応する eyelash と同一 bbox、mouth_inside と tongue は互いに同一 bbox）",
+   "bbox": [
+    672,
+    381,
+    764,
+    445
+   ]
+  },
+  {
+   "name": "eyelash-r_closed",
+   "anchor": "eyelash-r",
+   "visible_in_psd": false,
+   "placement": "アンカーと同じ bbox に配置するのが実績（eyelash_*_closed は対応する eyelash と同一 bbox、mouth_inside と tongue は互いに同一 bbox）",
+   "bbox": [
+    510,
+    383,
+    603,
+    441
+   ]
+  },
+  {
+   "name": "mouth_inside",
+   "anchor": "mouth",
+   "visible_in_psd": false,
+   "placement": "アンカーと同じ bbox に配置するのが実績（eyelash_*_closed は対応する eyelash と同一 bbox、mouth_inside と tongue は互いに同一 bbox）",
+   "bbox": [
+    616,
+    480,
+    660,
+    518
+   ]
+  },
+  {
+   "name": "tongue",
+   "anchor": "mouth",
+   "visible_in_psd": false,
+   "placement": "アンカーと同じ bbox に配置するのが実績（eyelash_*_closed は対応する eyelash と同一 bbox、mouth_inside と tongue は互いに同一 bbox）",
+   "bbox": [
+    616,
+    480,
+    660,
+    518
+   ]
+  }
+ ],
+ "manual_layers": [
+  {
+   "name": "tail",
+   "role": "back",
+   "visible_in_psd": true,
+   "note": "分離できなかった背面パーツを手作業で切り抜いたもの。最背面に配置。切り抜き元のレイヤー（back hair）と同じ bbox 枠で管理するのが実績"
+  },
+  {
+   "name": "back hair",
+   "role": "replace",
+   "target": "back hair",
+   "note": "背面パーツを切り抜いた後の状態に画像を差し替える（bbox は元の back hair と同一）"
+  }
+ ]
+}
