@@ -853,6 +853,44 @@ See-through の出力レイヤーは、AIが描き直した絵であり、元の
 > identical. If your production use needs resolution or exactness,
 > consider re-running with a higher resolution (e.g. 2048).
 
+### 服の構造によっては「隠れている部分」が描かれていない
+
+自動分離は、重なりの下に隠れている部分を補って描くことが
+苦手です。作者の実例では、オフショルダーで袖から胸元まで
+フリルが一続きになった構造の服で、肩の絵そのものが服の
+レイヤーに存在しませんでした（テクスチャが肩で切れて、その先は
+透明）。正面では前髪に隠れて見えませんが、顔に角度を付けると
+前髪が動き、肩が無くて後ろ髪が透けて見える空間が現れます。
+
+Cubism 側でメッシュを伸ばしても、輪郭線のある肩は作れません。
+根本的な対処は、PSD 側で不足部分を補完描画してレイヤーを
+差し替え、メッシュを広げる作業になります。
+
+**教訓：このパイプラインには、パーツの重なりが少なく、隠れる
+部分の補完が少なくて済む、シンプルな構造の服のほうが
+向いています。** 元絵を選べる場合は、服の構造も判断材料に
+してください。
+
+> **EN — Depending on the clothing structure, "hidden parts" may not be drawn at all**
+>
+> Automatic separation is poor at inventing the parts hidden under
+> overlaps. In the author's case, with an off-shoulder outfit whose
+> frill runs continuously from the sleeves to the chest, the
+> shoulders themselves were missing from the clothing layer (the
+> texture ended at the shoulder and was transparent beyond it).
+> From the front this is hidden by the bangs, but when the head
+> turns, the bangs move and a gap appears where the back hair shows
+> through where the shoulder should be.
+>
+> Stretching the mesh on the Cubism side cannot create a shoulder
+> with an outline. The fundamental fix is to draw in the missing
+> part on the PSD side, replace the layer, and widen the mesh.
+>
+> **Lesson: this pipeline suits clothing with a simple structure —
+> few overlapping parts and little hidden area to complete.** If you
+> can choose the source illustration, take the clothing structure
+> into account as well.
+
 ### クラウドGPUは従量課金である
 
 レイヤー作成にはクラウドGPUの課金が発生します（1回あたり
@@ -883,6 +921,11 @@ PSD2Live の自動生成は、待機モーション・まばたき・口の開�
 足して位置を合わせる手作業が必要です。正面の静止画だけでは
 気づけないので、動作確認では顔の角度を両端まで振って確認して
 ください。
+
+作者の実例では、顔の角度Xを端（±45相当）まで振ると耳が髪の
+輪郭からはみ出し、耳の遮蔽用デフォーマに端のキーフォームを
+足して内側へ寄せる補正が必要でした。髪飾りと目も同様に、
+端の角度での追従が弱点になりやすい部位です。
 
 > **EN — About the quality of the automatic rigging**
 >
